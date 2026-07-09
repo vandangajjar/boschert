@@ -1,0 +1,1225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Boschert Dispatch — Field Service Ops</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#08090B; --panel:#101216; --panel-alt:#16191E; --border:#282C34;
+  --ink:#FFFFFF; --ink-soft:#B7BCC6; --ink-faint:#767C88;
+  --blue:#2F6FED; --blue-soft:rgba(47,111,237,0.16); --blue-strong:#5C93FF;
+  --red:#E5484D; --red-soft:rgba(229,72,77,0.14);
+  --sans:'Inter',system-ui,-apple-system,sans-serif; --mono:'JetBrains Mono',ui-monospace,monospace;
+  --radius:10px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:var(--sans);color:var(--ink);
+  background:
+    linear-gradient(#121419 1px, transparent 1px) 0 0/32px 32px,
+    linear-gradient(90deg, #121419 1px, transparent 1px) 0 0/32px 32px, var(--bg);
+  min-height:100vh;font-size:14px;}
+.wrap{max-width:1320px;margin:0 auto;padding:20px 24px 60px;}
+header{display:flex;align-items:center;justify-content:space-between;padding:18px 22px;background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);color:var(--ink);margin-bottom:18px;flex-wrap:wrap;gap:12px;}
+.brand{display:flex;align-items:center;gap:12px;}
+.brand-mark{width:38px;height:38px;border-radius:7px;background:var(--blue);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-weight:800;font-size:13px;color:#fff;flex-shrink:0;text-align:center;line-height:1.1;}
+.brand-text h1{font-size:16px;font-weight:800;letter-spacing:.02em;}
+.brand-text p{font-size:11px;color:var(--ink-faint);font-family:var(--mono);letter-spacing:.02em;margin-top:1px;}
+nav{display:flex;gap:4px;background:var(--panel-alt);padding:4px;border-radius:8px;flex-wrap:wrap;border:1px solid var(--border);}
+nav button{font-family:var(--sans);font-size:12.5px;font-weight:700;color:var(--ink-soft);background:transparent;border:none;padding:8px 14px;border-radius:6px;cursor:pointer;transition:background .15s,color .15s;}
+nav button:hover{color:var(--ink);background:var(--panel);}
+nav button.active{background:var(--blue);color:#fff;}
+.panel{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:20px 22px;margin-bottom:16px;}
+.panel h2{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-soft);font-weight:800;margin-bottom:14px;display:flex;align-items:center;gap:8px;}
+.panel h2 .n{font-family:var(--mono);color:var(--blue-strong);}
+.section-tag{font-family:var(--mono);font-size:10.5px;color:var(--ink-faint);background:var(--panel-alt);border:1px solid var(--border);border-radius:4px;padding:1px 6px;}
+.hidden{display:none !important;}
+label{font-size:11.5px;font-weight:700;color:var(--ink-soft);display:block;margin-bottom:5px;text-transform:uppercase;letter-spacing:.04em;}
+input[type=text],input[type=url],input[type=date],input[type=color],input[type=file],select,textarea{width:100%;padding:9px 11px;border:1px solid var(--border);border-radius:7px;font-family:var(--sans);font-size:13.5px;color:var(--ink);background:var(--panel-alt);}
+textarea{resize:vertical;min-height:60px;font-family:var(--sans);}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-soft);}
+input::placeholder,textarea::placeholder{color:var(--ink-faint);}
+.field{margin-bottom:13px;position:relative;}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;}
+.btn{font-family:var(--sans);font-weight:700;font-size:13px;padding:9px 16px;border-radius:7px;border:1px solid transparent;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:filter .15s,transform .1s;}
+.btn:active{transform:translateY(1px);}
+.btn:disabled{opacity:.5;cursor:not-allowed;}
+.btn-primary{background:var(--panel-alt);border:1px solid var(--border);color:var(--ink);} .btn-primary:hover{border-color:var(--ink-faint);}
+.btn-accent{background:var(--blue);color:#fff;} .btn-accent:hover{filter:brightness(1.1);}
+.btn-ghost{background:transparent;border:1px solid var(--border);color:var(--ink-soft);} .btn-ghost:hover{border-color:var(--ink-faint);color:var(--ink);}
+.btn-danger{background:var(--red-soft);color:var(--red);border:1px solid transparent;} .btn-danger:hover{filter:brightness(1.2);}
+.btn-sm{padding:5px 10px;font-size:11.5px;border-radius:6px;}
+.tag-cloud{display:flex;flex-wrap:wrap;gap:7px;margin-top:2px;}
+.tag-chip{font-family:var(--mono);font-size:11.5px;padding:5px 10px;border-radius:20px;border:1px solid var(--border);cursor:pointer;color:var(--ink-soft);background:var(--panel-alt);user-select:none;transition:all .12s;}
+.tag-chip.on{background:var(--blue);border-color:var(--blue);color:#fff;}
+.tag-chip.readonly{cursor:default;}
+.add-skill-inline{display:flex;gap:6px;margin-top:8px;}
+.add-skill-inline input{flex:1;}
+.eng-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;}
+.eng-card{border:1px solid var(--border);border-radius:9px;padding:14px;position:relative;background:var(--panel-alt);}
+.eng-card .swatch{width:10px;height:10px;border-radius:3px;position:absolute;top:14px;right:14px;}
+.eng-card h3{font-size:14.5px;font-weight:800;margin-bottom:2px;padding-right:20px;}
+.eng-card .loc{font-family:var(--mono);font-size:11.5px;color:var(--ink-faint);margin-bottom:10px;}
+.eng-card .tag-cloud{margin-bottom:10px;}
+.eng-card .tag-chip{font-size:10.5px;padding:3px 8px;}
+.eng-card .card-actions{display:flex;gap:6px;margin-top:8px;}
+.empty{text-align:center;padding:34px 20px;color:var(--ink-faint);}
+.empty p{font-size:13px;margin-top:4px;} .empty .big{font-size:28px;margin-bottom:6px;}
+.suggest-row{display:grid;grid-template-columns:150px 1fr 90px 130px 100px 110px;gap:10px;align-items:center;padding:11px 8px;border-bottom:1px solid var(--border);}
+.suggest-row.head{font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--ink-faint);font-weight:800;border-bottom:2px solid var(--border);}
+.suggest-row:last-child{border-bottom:none;}
+.eng-name-cell{font-weight:700;}
+.match-bar-bg{height:7px;background:var(--panel-alt);border-radius:4px;overflow:hidden;border:1px solid var(--border);}
+.match-bar-fill{height:100%;border-radius:4px;}
+.dist-cell{font-family:var(--mono);font-size:12.5px;color:var(--ink);font-weight:600;}
+.mode-pill{font-family:var(--mono);font-size:10.5px;padding:3px 8px;border-radius:20px;display:inline-block;font-weight:800;}
+.mode-drive{background:var(--blue-soft);color:var(--blue-strong);} .mode-fly{background:var(--panel);color:var(--ink-soft);border:1px solid var(--border);}
+.conflict{color:var(--red);font-family:var(--mono);font-size:10.5px;font-weight:800;}
+.job-list{display:flex;flex-direction:column;gap:10px;}
+.job-card{border:1px solid var(--border);border-radius:9px;background:var(--panel-alt);overflow:hidden;}
+.job-card-top{display:grid;grid-template-columns:16px 1fr 130px 90px 100px auto;gap:12px;align-items:center;padding:12px 14px;}
+.job-card .dot{width:10px;height:10px;border-radius:3px;}
+.job-card .cust{font-weight:800;font-size:13.5px;}
+.job-card .city{font-family:var(--mono);font-size:11px;color:var(--ink-faint);}
+.job-card .machine{font-family:var(--mono);font-size:10.5px;margin-top:2px;display:flex;align-items:center;gap:5px;}
+.brand-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;display:inline-block;}
+.brand-pill{font-family:var(--mono);font-size:9.5px;padding:2px 8px;border-radius:20px;font-weight:800;display:inline-flex;align-items:center;gap:5px;}
+.job-card .dates{font-family:var(--mono);font-size:11.5px;color:var(--ink-soft);}
+.status-pill{font-family:var(--mono);font-size:10px;padding:3px 8px;border-radius:20px;font-weight:800;text-align:center;}
+.status-Unassigned{background:var(--red-soft);color:var(--red);}
+.status-Scheduled{background:var(--blue-soft);color:var(--blue-strong);}
+.status-Complete{background:var(--panel);color:var(--ink-soft);border:1px solid var(--border);}
+.prio-pill{font-family:var(--mono);font-size:9.5px;padding:2px 7px;border-radius:20px;font-weight:800;border:1px solid currentColor;}
+.prio-Urgent{color:var(--red);} .prio-Normal{color:var(--ink-soft);} .prio-Low{color:var(--ink-faint);}
+.job-card-body{border-top:1px solid var(--border);padding:14px;background:var(--panel);display:none;}
+.job-card-body.open{display:block;}
+.job-detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:12px;}
+.detail-block .l{font-size:10px;text-transform:uppercase;color:var(--ink-faint);font-weight:800;letter-spacing:.05em;margin-bottom:3px;}
+.detail-block .v{font-size:12.5px;color:var(--ink);}
+.comment{background:var(--panel-alt);border:1px solid var(--border);border-radius:7px;padding:8px 10px;margin-bottom:6px;}
+.comment.system{border-left:3px solid var(--blue);}
+.comment .meta{font-family:var(--mono);font-size:10px;color:var(--ink-faint);margin-bottom:3px;}
+.comment-input-row{display:flex;gap:6px;margin-top:8px;}
+.comment-input-row input:first-child{flex:0 0 130px;}
+.sched-toolbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;}
+.sched-toolbar .month-label{font-family:var(--mono);font-weight:800;font-size:15px;}
+.gantt-scroll{overflow-x:auto;border:1px solid var(--border);border-radius:8px;}
+.gantt{min-width:900px;}
+.gantt-head{display:grid;grid-template-columns:150px 1fr;border-bottom:1px solid var(--border);}
+.gantt-head .eng-col-label{padding:8px 10px;font-size:10.5px;text-transform:uppercase;color:var(--ink-faint);font-weight:800;background:var(--panel-alt);}
+.gantt-days{display:grid;background:var(--panel-alt);}
+.gantt-days span{text-align:center;font-family:var(--mono);font-size:10px;color:var(--ink-faint);padding:8px 0;border-left:1px solid var(--border);}
+.gantt-row{display:grid;grid-template-columns:150px 1fr;border-bottom:1px solid var(--border);}
+.gantt-row:last-child{border-bottom:none;}
+.gantt-row .eng-label{padding:12px 10px;font-weight:700;font-size:12.5px;display:flex;align-items:center;gap:7px;}
+.gantt-row .eng-label .sw{width:8px;height:8px;border-radius:2px;flex-shrink:0;}
+.gantt-track{position:relative;display:grid;min-height:44px;}
+.gantt-track .cell{border-left:1px solid var(--border);}
+.gantt-bar{position:absolute;top:7px;bottom:7px;border-radius:5px;font-family:var(--mono);font-size:10px;color:#08090B;display:flex;align-items:center;padding:0 8px;overflow:hidden;white-space:nowrap;cursor:pointer;font-weight:800;}
+.gantt-bar:hover{filter:brightness(1.15);}
+.travel-card{border:1px solid var(--border);border-radius:9px;padding:15px 16px;margin-bottom:12px;background:var(--panel-alt);}
+.travel-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px;flex-wrap:wrap;gap:8px;}
+.travel-route{font-size:13.5px;font-weight:800;}
+.travel-route .arrow{color:var(--blue-strong);margin:0 6px;}
+.travel-sub{font-family:var(--mono);font-size:11px;color:var(--ink-faint);margin-top:3px;}
+.travel-stats{display:flex;gap:18px;margin:10px 0;flex-wrap:wrap;}
+.stat{font-family:var(--mono);} .stat .v{font-size:16px;font-weight:800;color:var(--ink);} .stat .l{font-size:9.5px;text-transform:uppercase;color:var(--ink-faint);letter-spacing:.05em;}
+.travel-links{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;}
+.travel-links a,.travel-links button{font-family:var(--sans);font-size:12px;font-weight:700;text-decoration:none;padding:7px 12px;border-radius:6px;border:1px solid var(--border);color:var(--ink-soft);display:inline-flex;align-items:center;gap:5px;cursor:pointer;background:var(--panel);}
+.travel-links a:hover,.travel-links button:hover{border-color:var(--blue);color:var(--blue-strong);}
+.fly-callout{border:1px solid var(--blue);background:var(--blue-soft);border-radius:9px;padding:16px;margin-top:10px;text-align:center;}
+.fly-callout .big{font-size:13.5px;font-weight:800;color:var(--ink);margin-bottom:4px;}
+.fly-callout .sub{font-size:11.5px;color:var(--ink-soft);margin-bottom:12px;}
+.map-embed{width:100%;height:260px;border:1px solid var(--border);border-radius:8px;margin-top:10px;overflow:hidden;background:#fff;display:flex;align-items:center;justify-content:center;}
+.map-embed iframe{width:100%;height:100%;border:0;}
+.map-embed img{max-width:100%;max-height:100%;}
+.map-caption{font-family:var(--mono);font-size:10.5px;color:var(--ink-faint);margin-top:5px;}
+.intel-box{margin-top:12px;border-top:1px dashed var(--border);padding-top:12px;}
+.intel-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:10px;}
+.intel-col h4{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--ink-faint);margin-bottom:8px;}
+.hotel-row{display:flex;justify-content:space-between;font-size:12px;padding:6px 0;border-bottom:1px solid var(--border);}
+.hotel-row:last-child{border-bottom:none;}
+.cost-compare{display:flex;gap:14px;margin-top:10px;}
+.cost-card{flex:1;border:1px solid var(--border);border-radius:8px;padding:10px 12px;text-align:center;background:var(--panel);}
+.cost-card .amt{font-family:var(--mono);font-size:19px;font-weight:800;color:var(--ink);}
+.cost-card .lbl{font-size:10px;text-transform:uppercase;color:var(--ink-faint);letter-spacing:.04em;margin-top:2px;}
+.cost-card .src{font-size:9.5px;color:var(--ink-faint);margin-top:3px;}
+.cost-card.win{border-color:var(--blue);}
+.intel-note{font-size:10.5px;color:var(--ink-faint);margin-top:8px;line-height:1.5;}
+.mileage-badge{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:11px;background:var(--panel);border:1px solid var(--border);border-radius:20px;padding:5px 12px;color:var(--ink-soft);margin-bottom:14px;}
+.mileage-badge b{color:var(--ink);}
+.spin{display:inline-block;width:11px;height:11px;border:2px solid var(--ink-faint);border-top-color:transparent;border-radius:50%;animation:sp .7s linear infinite;}
+@keyframes sp{to{transform:rotate(360deg);}}
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;z-index:60;padding:20px;}
+.modal{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:22px 24px;width:460px;max-width:100%;max-height:88vh;overflow-y:auto;}
+.modal h3{font-size:15px;margin-bottom:14px;}
+.modal .close-row{display:flex;justify-content:flex-end;gap:8px;margin-top:18px;}
+.note{font-size:11.5px;color:var(--ink-faint);margin-top:6px;line-height:1.5;}
+.search-bar{margin-bottom:14px;}
+.color-row{display:flex;align-items:center;gap:10px;}
+.color-row input[type=color]{width:44px;height:36px;padding:2px;flex-shrink:0;background:var(--panel-alt);}
+.machine-card{border:1px solid var(--border);border-left-width:4px;border-radius:9px;padding:14px 16px;margin-bottom:12px;background:var(--panel-alt);}
+.machine-card h3{font-size:14px;margin-bottom:0;}
+.machine-card-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:10px;flex-wrap:wrap;}
+.machine-card-head .left{display:flex;align-items:center;gap:9px;flex-wrap:wrap;}
+.brand-select{width:auto;padding:4px 8px;font-size:11px;}
+.doc-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border);gap:10px;}
+.doc-row:last-child{border-bottom:none;}
+.doc-row a{font-weight:700;color:var(--blue-strong);text-decoration:none;font-size:12.5px;cursor:pointer;}
+.doc-row a:hover{text-decoration:underline;}
+.doc-type{font-family:var(--mono);font-size:9.5px;background:var(--panel);border:1px solid var(--border);border-radius:4px;padding:1px 6px;color:var(--ink-soft);margin-left:4px;}
+.doc-add-row{display:grid;grid-template-columns:1fr 1fr 110px;gap:6px;margin-top:10px;}
+.doc-add-row2{display:flex;gap:6px;margin-top:6px;align-items:center;}
+.doc-add-row2 input[type=file]{flex:1;font-size:11.5px;}
+.machine-select-row{display:flex;gap:6px;}
+.machine-select-row select{flex:1;}
+.ac-dropdown{position:absolute;top:100%;left:0;right:0;background:var(--panel-alt);border:1px solid var(--border);border-top:none;border-radius:0 0 7px 7px;z-index:30;max-height:220px;overflow-y:auto;}
+.ac-item{padding:8px 11px;font-size:12.5px;color:var(--ink-soft);cursor:pointer;border-bottom:1px solid var(--border);}
+.ac-item:last-child{border-bottom:none;}
+.ac-item:hover{background:var(--panel);color:var(--ink);}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <div class="brand-mark">BPM</div>
+      <div class="brand-text"><h1>DISPATCH</h1><p>BOSCHERT PRECISION MACHINERY, INC. &mdash; FIELD SERVICE OPS</p></div>
+    </div>
+    <nav id="tabNav">
+      <button data-tab="roster" class="active">Roster</button>
+      <button data-tab="dispatch">New Dispatch</button>
+      <button data-tab="schedule">Schedule</button>
+      <button data-tab="travel">Travel &amp; Trip Intel</button>
+      <button data-tab="machines">Machines &amp; Docs</button>
+    </nav>
+  </header>
+
+  <!-- ROSTER -->
+  <div id="tab-roster">
+    <div class="panel">
+      <h2>Add Engineer</h2>
+      <div class="row2">
+        <div class="field"><label>Name</label><input type="text" id="newEngName" placeholder="e.g. Marcus Webb"></div>
+        <div class="field">
+          <label>Home base city or town</label>
+          <input type="text" id="newEngCity" autocomplete="off" placeholder="Start typing any US city or town&hellip;">
+          <div class="ac-dropdown hidden" id="newEngCity-ac"></div>
+        </div>
+      </div>
+      <div class="field">
+        <label>Skills</label>
+        <div class="tag-cloud" id="newEngSkills"></div>
+        <div class="add-skill-inline"><input type="text" id="newSkillInput" placeholder="Add a new skill tag and press Enter"><button class="btn btn-ghost btn-sm" onclick="addSkillTag()">Add tag</button></div>
+        <p class="note">Skill list is pre-loaded from Boschert USA's product lines: punching/notching, copper bar processing, horizontal bending, plate roll bending, profile bending, press brakes/shears, plus general field-service skills.</p>
+      </div>
+      <div class="field"><label>Card color</label><div class="color-row"><input type="color" id="newEngColor" value="#2F6FED"><span class="note">Used on the schedule and travel cards</span></div></div>
+      <button class="btn btn-accent" onclick="addEngineer()">+ Add engineer</button>
+    </div>
+    <div class="panel">
+      <h2>Roster <span class="n" id="engCount">0</span></h2>
+      <div id="engGrid" class="eng-grid"></div>
+      <div id="engEmpty" class="empty"><div class="big">&#128295;</div><p>No engineers yet &mdash; add your techs above to get started.</p></div>
+    </div>
+  </div>
+
+  <!-- DISPATCH -->
+  <div id="tab-dispatch" class="hidden">
+    <div class="panel">
+      <h2>Create a Job</h2>
+      <div class="row2">
+        <div class="field"><label>Customer / site name</label><input type="text" id="jobCustomer" placeholder="e.g. Midwest Stampings Inc."></div>
+        <div class="field">
+          <label>Job-site city or town</label>
+          <input type="text" id="jobCity" autocomplete="off" placeholder="Start typing any US city or town&hellip;">
+          <div class="ac-dropdown hidden" id="jobCity-ac"></div>
+        </div>
+      </div>
+      <div class="field"><label>Detailed street address</label><input type="text" id="jobAddress" placeholder="Street, city, state, zip &mdash; used for routing and hotel search"></div>
+      <div class="row2">
+        <div class="field">
+          <label>Machine <span class="note" style="margin:0;display:inline;">(color-coded by brand)</span></label>
+          <div class="machine-select-row">
+            <select id="jobMachine"></select>
+            <button type="button" class="btn btn-ghost btn-sm" onclick="quickAddMachine('jobMachine')" title="Add a new machine">+ New</button>
+            <button type="button" class="btn btn-ghost btn-sm" onclick="quickDeleteMachine('jobMachine')" title="Delete selected machine">Delete</button>
+          </div>
+        </div>
+        <div class="field"><label>PO Number</label><input type="text" id="jobPO" placeholder="Purchase order #"></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label>Priority</label><select id="jobPriority"><option>Normal</option><option>Urgent</option><option>Low</option></select></div>
+        <div class="field"></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label>Start date</label><input type="date" id="jobStart"></div>
+        <div class="field"><label>End date</label><input type="date" id="jobEnd"></div>
+      </div>
+      <div class="field"><label>Skills required</label><div class="tag-cloud" id="jobSkills"></div></div>
+      <div class="field"><label>Notes</label><textarea id="jobNotes" placeholder="Symptom description, customer contact, special instructions&hellip;"></textarea></div>
+      <button class="btn btn-accent" onclick="createJobAndSuggest()">Find best engineer &rarr;</button>
+    </div>
+    <div class="panel" id="suggestPanel" style="display:none;">
+      <h2>Suggested Engineers <span class="section-tag" id="suggestJobLabel"></span></h2>
+      <div id="suggestTable"></div>
+    </div>
+    <div class="panel">
+      <h2 style="margin-bottom:4px;">All Jobs <span class="n" id="jobCount">0</span></h2>
+      <div class="search-bar"><input type="text" id="jobSearch" placeholder="Search by customer, city, engineer, machine, or PO&hellip;" oninput="renderJobList()"></div>
+      <div id="jobList" class="job-list"></div>
+      <div id="jobEmpty" class="empty"><div class="big">&#128203;</div><p>No jobs yet &mdash; create one above.</p></div>
+    </div>
+  </div>
+
+  <!-- SCHEDULE -->
+  <div id="tab-schedule" class="hidden">
+    <div class="panel">
+      <div class="sched-toolbar">
+        <button class="btn btn-ghost btn-sm" onclick="shiftMonth(-1)">&larr; Prev</button>
+        <div class="month-label" id="monthLabel"></div>
+        <button class="btn btn-ghost btn-sm" onclick="shiftMonth(1)">Next &rarr;</button>
+      </div>
+      <div class="gantt-scroll"><div class="gantt" id="ganttWrap"></div></div>
+      <p class="note">Bars show assigned trips (hover for customer, machine, and PO). Click a bar to unassign or delete it.</p>
+    </div>
+  </div>
+
+  <!-- TRAVEL -->
+  <div id="tab-travel" class="hidden">
+    <div class="panel">
+      <h2>Upcoming Travel &amp; Trip Intelligence</h2>
+      <div class="mileage-badge">&#128663; 2026 IRS standard business mileage rate: <b>72.5&cent;/mile</b></div>
+      <p class="note" style="margin-bottom:14px;">Driving distance and mode are shown automatically for every trip below. Where flying is the better option, you'll see a flight price comparison instead of a driving map &mdash; click <b>Compare flight prices</b> for real driving distance, airport codes, flight cost, and hotel options via live web search.</p>
+      <div id="travelList"></div>
+      <div id="travelEmpty" class="empty"><div class="big">&#9992;&#65039;</div><p>Assign engineers to jobs to see travel recommendations here.</p></div>
+    </div>
+  </div>
+
+  <!-- MACHINES -->
+  <div id="tab-machines" class="hidden">
+    <div class="panel">
+      <h2>Add Machine</h2>
+      <div class="row3">
+        <div class="field"><label>Machine name / model</label><input type="text" id="newMachineName" placeholder="e.g. Boschert CU Series — Serial 4471"></div>
+        <div class="field"><label>Brand</label><select id="newMachineBrand"></select></div>
+        <div class="field" style="display:flex;align-items:flex-end;"><button class="btn btn-accent" onclick="addMachineManual()">+ Add machine</button></div>
+      </div>
+      <p class="note">Machine list is pre-loaded with Boschert, Stierli-Bieger, Picot, PBT, and Boschert-Gizelis product lines, each color-coded by brand. Upload or link a document to a machine and it's automatically scanned for relevant skill keywords, which get added to the roster's skill list.</p>
+    </div>
+    <div class="panel">
+      <h2>Machine Library &amp; Documents <span class="n" id="machineCount">0</span></h2>
+      <div id="machineList"></div>
+      <div id="machineEmpty" class="empty"><div class="big">&#128194;</div><p>No machines yet.</p></div>
+    </div>
+  </div>
+
+  <p style="text-align:center;color:var(--ink-faint);font-size:11px;margin-top:20px;font-family:var(--mono);">
+    Data is shared with everyone who opens this link &middot; city search powered by OpenStreetMap Nominatim<br>
+    Boschert USA &middot; 5170 N. 126th Street, Butler, WI 53007 &middot; 262-783-7816
+  </p>
+</div>
+
+<div id="modalRoot"></div>
+
+<script>
+/* ---------------- CONSTANTS ---------------- */
+const MILEAGE_RATE = 0.725; // 2026 IRS standard business mileage rate ($/mile)
+
+const BRANDS = ["Boschert","Stierli-Bieger","Picot","PBT","Boschert-Gizelis","Other"];
+const BRAND_COLORS = {
+  "Boschert":"#2F6FED",
+  "Stierli-Bieger":"#17A2B8",
+  "Picot":"#8B5CF6",
+  "PBT":"#E0A93E",
+  "Boschert-Gizelis":"#E5484D",
+  "Other":"#767C88"
+};
+const DEFAULT_MACHINES = [
+  {name:"Boschert CNC Punching Machine", brand:"Boschert"},
+  {name:"Boschert Manual Punching Machine", brand:"Boschert"},
+  {name:"Boschert Combination Punching/Cutting Machine", brand:"Boschert"},
+  {name:"Boschert Flat Bed Fiber Laser", brand:"Boschert"},
+  {name:"Boschert Hydraulic Power Notcher", brand:"Boschert"},
+  {name:"Boschert CU Series (Copper Bar Processing)", brand:"Boschert"},
+  {name:"Stierli-Bieger Horizontal Bender", brand:"Stierli-Bieger"},
+  {name:"Picot RCE Plate Roll Bending Machine", brand:"Picot"},
+  {name:"Picot RCS Plate Roll Bending Machine", brand:"Picot"},
+  {name:"Picot RAE Plate Roll Bending Machine", brand:"Picot"},
+  {name:"Picot R4C Plate Roll Bending Machine", brand:"Picot"},
+  {name:"Picot EasyRoll CNC", brand:"Picot"},
+  {name:"PBT Profile Bending Machine", brand:"PBT"},
+  {name:"Boschert-Gizelis Hydraulic Press Brake", brand:"Boschert-Gizelis"},
+  {name:"Boschert-Gizelis Electric Press Brake", brand:"Boschert-Gizelis"},
+  {name:"Boschert-Gizelis Hydraulic Shear", brand:"Boschert-Gizelis"},
+  {name:"Boschert-Gizelis Electric Shear", brand:"Boschert-Gizelis"}
+];
+// Skills reflecting Boschert USA's actual product lines (punching/notching, copper bar,
+// horizontal bending, plate roll bending, profile bending, press brakes/shears) plus
+// general field-service skills. Merged into the roster's skill list on load, non-destructively.
+const DEFAULT_SKILLS = [
+  "CNC Punching & Notching","Manual Punching Setup","Copper Bar Punching & Bending",
+  "Punch-Laser / Punch-Plasma Systems","Flatbed Fiber Laser Cutting",
+  "Horizontal Ram Bending (Stierli-Bieger)","Graphical CNC Bending Controls","Radial Bending Setup",
+  "Plate Roll Bending (3-/4-Roll)","Picot EasyRoll CNC Software","Profile Bending (Tube/Bar/Beam)",
+  "PBT CNC Control Programming","Hydraulic Press Brake Service","Electric Press Brake Service",
+  "Hydraulic & Electric Shear Service","Robotics & Automation (Gizelis)",
+  "Servo/PLC Controls","Hydraulics Troubleshooting","Electrical Troubleshooting",
+  "Mechanical Alignment & Calibration","CNC Software/HMI Diagnostics","Preventive Maintenance",
+  "Retrofit Installation","Rigging & Machine Installation"
+];
+
+/* ---------------- STATE ---------------- */
+let engineers=[], jobs=[], machines=[];
+let skills=[...DEFAULT_SKILLS];
+const PALETTE=["#2F6FED","#7CA6FF","#0B3C91","#A9AFBB","#E5484D","#5C93FF","#5C6478"];
+let selectedNewEngSkills=new Set(), selectedJobSkills=new Set();
+let currentMonth=new Date(); currentMonth.setDate(1);
+let openJobCardId=null;
+
+/* ---------------- STORAGE ---------------- */
+function inferBrand(name){
+  const n=(name||'').toLowerCase();
+  if(n.startsWith('stierli')) return 'Stierli-Bieger';
+  if(n.startsWith('picot')) return 'Picot';
+  if(n.startsWith('pbt')) return 'PBT';
+  if(n.startsWith('boschert-gizelis')||n.startsWith('boschert gizelis')) return 'Boschert-Gizelis';
+  if(n.startsWith('boschert')) return 'Boschert';
+  return 'Other';
+}
+async function loadAll(){
+  try{ const r=await window.storage.get('engineers',true); engineers=r?JSON.parse(r.value):[]; }catch(e){ engineers=[]; }
+  try{ const r=await window.storage.get('jobs',true); jobs=r?JSON.parse(r.value):[]; }catch(e){ jobs=[]; }
+  try{ const r=await window.storage.get('skills',true); skills=r?JSON.parse(r.value):[...DEFAULT_SKILLS]; }catch(e){ skills=[...DEFAULT_SKILLS]; }
+  try{ const r=await window.storage.get('machines',true); machines=r?JSON.parse(r.value):[]; }catch(e){ machines=[]; }
+
+  // Merge in company-specific skills without deleting anything already tagged (e.g. via doc extraction)
+  let skillsChanged=false;
+  DEFAULT_SKILLS.forEach(s=>{ if(!skills.some(x=>x.toLowerCase()===s.toLowerCase())){ skills.push(s); skillsChanged=true; } });
+  if(skillsChanged) await saveSkills();
+
+  if(machines.length===0){
+    DEFAULT_MACHINES.forEach(dm=>machines.push({id:uid(),name:dm.name,brand:dm.brand,documents:[]}));
+    await saveMachines();
+  }else{
+    let brandFixed=false;
+    machines.forEach(m=>{ if(!m.brand){ m.brand=inferBrand(m.name); brandFixed=true; } });
+    if(brandFixed) await saveMachines();
+  }
+  jobs.forEach(j=>{ if(j.poNumber===undefined) j.poNumber=''; });
+
+  renderAll();
+}
+async function saveEngineers(){ try{ await window.storage.set('engineers',JSON.stringify(engineers),true); }catch(e){ console.error(e); } }
+async function saveJobs(){ try{ await window.storage.set('jobs',JSON.stringify(jobs),true); }catch(e){ console.error(e); } }
+async function saveSkills(){ try{ await window.storage.set('skills',JSON.stringify(skills),true); }catch(e){} }
+async function saveMachines(){ try{ await window.storage.set('machines',JSON.stringify(machines),true); }catch(e){ console.error(e); } }
+
+/* ---------------- HELPERS ---------------- */
+function uid(){ return Math.random().toString(36).slice(2,10); }
+function haversine(lat1,lon1,lat2,lon2){
+  const R=3958.8, toRad=d=>d*Math.PI/180;
+  const dLat=toRad(lat2-lat1), dLon=toRad(lon2-lon1);
+  const a=Math.sin(dLat/2)**2 + Math.cos(toRad(lat1))*Math.cos(toRad(lat2))*Math.sin(dLon/2)**2;
+  return R*2*Math.atan2(Math.sqrt(a),Math.sqrt(1-a));
+}
+function travelMode(distMi){
+  if(distMi<=280) return {mode:'DRIVE',hours:Math.round((distMi*1.18/52)*10)/10};
+  if(distMi<=520) return {mode:'DRIVE OR FLY',hours:Math.round((distMi*1.18/52)*10)/10};
+  return {mode:'FLY',hours:Math.round((distMi/480+2.3)*10)/10};
+}
+function fmtDate(d){ if(!d) return '—'; const dt=new Date(d+'T00:00:00'); return dt.toLocaleDateString('en-US',{month:'short',day:'numeric'}); }
+function daysInMonth(y,m){ return new Date(y,m+1,0).getDate(); }
+function dateOnly(d){ return new Date(d+'T00:00:00'); }
+function nightsFor(job){ const s=dateOnly(job.start), e=dateOnly(job.end); return Math.max(1,Math.round((e-s)/86400000)); }
+function esc(s){ return (s||'').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function humanSize(bytes){ if(!bytes) return ''; if(bytes<1024) return bytes+' B'; if(bytes<1024*1024) return (bytes/1024).toFixed(0)+' KB'; return (bytes/1024/1024).toFixed(1)+' MB'; }
+function brandColor(name){ const m=machines.find(x=>x.name===name); return m? (BRAND_COLORS[m.brand]||BRAND_COLORS.Other) : BRAND_COLORS.Other; }
+
+/* ---------------- LIVE CITY/TOWN SEARCH (OpenStreetMap Nominatim, covers every US place) ---------------- */
+async function citySearch(query){
+  if(!query || query.trim().length<2) return [];
+  try{
+    const url=`https://nominatim.openstreetmap.org/search?format=jsonv2&addressdetails=1&countrycodes=us&limit=8&q=${encodeURIComponent(query)}`;
+    const res=await fetch(url);
+    const data=await res.json();
+    return data.map(d=>{
+      const a=d.address||{};
+      const place=a.city||a.town||a.village||a.hamlet||a.municipality||a.county||(d.display_name?d.display_name.split(',')[0]:'');
+      const state=a.state||'';
+      const label= state? `${place}, ${state}` : place;
+      return { label, lat:parseFloat(d.lat), lon:parseFloat(d.lon) };
+    }).filter(r=>r.label);
+  }catch(e){ console.error('citySearch error',e); return []; }
+}
+function attachCityAutocomplete(inputId){
+  const input=document.getElementById(inputId);
+  const dd=document.getElementById(inputId+'-ac');
+  if(!input||!dd) return;
+  let timer, results=[];
+  input.addEventListener('input',()=>{
+    input.dataset.lat=''; input.dataset.lon='';
+    clearTimeout(timer);
+    const q=input.value.trim();
+    if(q.length<2){ dd.classList.add('hidden'); dd.innerHTML=''; return; }
+    timer=setTimeout(async ()=>{
+      results=await citySearch(q);
+      if(!results.length){ dd.classList.add('hidden'); dd.innerHTML=''; return; }
+      dd.innerHTML=results.map((r,i)=>`<div class="ac-item" data-i="${i}">${esc(r.label)}</div>`).join('');
+      dd.classList.remove('hidden');
+      dd.querySelectorAll('.ac-item').forEach((el,i)=>{
+        el.onclick=()=>{
+          input.value=results[i].label;
+          input.dataset.lat=results[i].lat;
+          input.dataset.lon=results[i].lon;
+          dd.classList.add('hidden'); dd.innerHTML='';
+        };
+      });
+    },350);
+  });
+  input.addEventListener('blur',()=>{
+    setTimeout(async ()=>{
+      dd.classList.add('hidden');
+      if(!input.dataset.lat && input.value.trim().length>=2){
+        const r=await citySearch(input.value.trim());
+        if(r.length){ input.dataset.lat=r[0].lat; input.dataset.lon=r[0].lon; }
+      }
+    },150);
+  });
+}
+function readLatLon(inputId){
+  const input=document.getElementById(inputId);
+  const lat=input && input.dataset.lat? parseFloat(input.dataset.lat): null;
+  const lon=input && input.dataset.lon? parseFloat(input.dataset.lon): null;
+  return {lat: isNaN(lat)?null:lat, lon: isNaN(lon)?null:lon};
+}
+
+/* ---------------- TAB NAV ---------------- */
+document.getElementById('tabNav').addEventListener('click',e=>{
+  const btn=e.target.closest('button'); if(!btn) return;
+  document.querySelectorAll('#tabNav button').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  ['roster','dispatch','schedule','travel','machines'].forEach(t=>document.getElementById('tab-'+t).classList.toggle('hidden', t!==btn.dataset.tab));
+  if(btn.dataset.tab==='schedule') renderSchedule();
+  if(btn.dataset.tab==='travel') renderTravel();
+  if(btn.dataset.tab==='machines') renderMachines();
+});
+
+/* ---------------- SKILL TAGS ---------------- */
+function renderSkillCloud(containerId, selectedSet){
+  const el=document.getElementById(containerId); if(!el) return; el.innerHTML='';
+  skills.forEach(s=>{
+    const chip=document.createElement('div');
+    chip.className='tag-chip'+(selectedSet.has(s)?' on':'');
+    chip.textContent=s;
+    chip.onclick=()=>{ selectedSet.has(s)?selectedSet.delete(s):selectedSet.add(s); renderSkillCloud(containerId,selectedSet); };
+    el.appendChild(chip);
+  });
+}
+function addSkillTag(){
+  const inp=document.getElementById('newSkillInput'); const v=inp.value.trim();
+  if(v && !skills.includes(v)){ skills.push(v); saveSkills(); }
+  inp.value='';
+  renderSkillCloud('newEngSkills',selectedNewEngSkills);
+  renderSkillCloud('jobSkills',selectedJobSkills);
+}
+document.getElementById('newSkillInput').addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); addSkillTag(); }});
+
+/* ---------------- AI SKILL EXTRACTION FROM DOCUMENTS ---------------- */
+async function extractSkillsFromDoc(title,url,docType,machineName,statusElId){
+  const statusEl=document.getElementById(statusElId);
+  if(statusEl) statusEl.textContent='Scanning document for relevant skills…';
+  const usesSearch=!!url;
+  const prompt = usesSearch ?
+    `A field-service document was just added to a machine record at Boschert USA, an industrial sheet-metal fabricating equipment company.
+Machine: ${machineName}
+Document title: ${title}
+Document type: ${docType}
+Document URL: ${url}
+Based on the title, type, and — if accessible — the content at the URL, list 2 to 6 short technical skill keywords a field service engineer would need in order to work from this document (e.g. "Servo/PLC Controls", "Hydraulics Troubleshooting", "CNC Punching & Notching"). Keep each keyword under 5 words. Respond with ONLY a JSON array of strings, nothing else, no markdown fences.`
+    :
+    `A field-service document was just uploaded (no public URL available) to a machine record at Boschert USA, an industrial sheet-metal fabricating equipment company.
+Machine: ${machineName}
+Document title: ${title}
+Document type: ${docType}
+Based only on the title, type, and machine name, infer 2 to 6 short technical skill keywords a field service engineer would plausibly need for this document (e.g. "Servo/PLC Controls", "Hydraulics Troubleshooting"). Keep each keyword under 5 words. Respond with ONLY a JSON array of strings, nothing else, no markdown fences.`;
+  try{
+    const body={ model:"claude-sonnet-4-6", max_tokens:400, messages:[{role:"user",content:prompt}] };
+    if(usesSearch) body.tools=[{type:"web_search_20250305",name:"web_search"}];
+    const resp=await fetch("https://api.anthropic.com/v1/messages",{ method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify(body) });
+    const data=await resp.json();
+    const text=(data.content||[]).filter(b=>b.type==='text').map(b=>b.text).join('\n');
+    const clean=text.replace(/```json|```/g,'').trim();
+    const arr=JSON.parse(clean.slice(clean.indexOf('['), clean.lastIndexOf(']')+1));
+    const newOnes=[];
+    arr.forEach(s=>{
+      s=(s||'').toString().trim();
+      if(s && !skills.some(existing=>existing.toLowerCase()===s.toLowerCase())){ skills.push(s); newOnes.push(s); }
+    });
+    if(newOnes.length){ await saveSkills(); }
+    if(statusEl) statusEl.textContent = newOnes.length? `Added skill tag(s) to the roster: ${newOnes.join(', ')}` : 'No new skill tags identified from this document.';
+    renderSkillCloud('newEngSkills',selectedNewEngSkills);
+    renderSkillCloud('jobSkills',selectedJobSkills);
+  }catch(err){
+    console.error('skill extraction error',err);
+    if(statusEl) statusEl.textContent='Could not automatically analyze this document for skills.';
+  }
+}
+
+/* ---------------- UPLOADED FILE HANDLING ---------------- */
+function base64ToBlob(base64,mime){
+  const byteChars=atob(base64);
+  const byteNumbers=new Array(byteChars.length);
+  for(let i=0;i<byteChars.length;i++) byteNumbers[i]=byteChars.charCodeAt(i);
+  return new Blob([new Uint8Array(byteNumbers)],{type:mime});
+}
+async function openUploadedFile(storageKey,fileName,mimeType){
+  try{
+    const r=await window.storage.get(storageKey,true);
+    if(!r){ alert('File not found — it may have been removed.'); return; }
+    const base64=r.value.split(',')[1];
+    const blob=base64ToBlob(base64,mimeType);
+    const url=URL.createObjectURL(blob);
+    if(mimeType.startsWith('image/')||mimeType.startsWith('video/')||mimeType.startsWith('audio/')||mimeType==='application/pdf'){
+      window.open(url,'_blank');
+    }else{
+      const a=document.createElement('a'); a.href=url; a.download=fileName; document.body.appendChild(a); a.click(); a.remove();
+    }
+  }catch(e){ alert('Could not open file: '+e.message); }
+}
+
+/* ---------------- MACHINES / DOCS ---------------- */
+function populateMachineSelect(id,selectedId){
+  const sel=document.getElementById(id); if(!sel) return;
+  const current = selectedId!==undefined? selectedId : sel.value;
+  const byBrand={};
+  machines.forEach(m=>{ (byBrand[m.brand]=byBrand[m.brand]||[]).push(m); });
+  let html='<option value="">— Select machine —</option>';
+  BRANDS.forEach(b=>{
+    if(byBrand[b] && byBrand[b].length){
+      html+=`<optgroup label="${b}">`+byBrand[b].map(m=>`<option value="${m.id}">${esc(m.name)}</option>`).join('')+`</optgroup>`;
+    }
+  });
+  sel.innerHTML=html;
+  if(current) sel.value=current;
+}
+function populateBrandSelect(id, selected){
+  const sel=document.getElementById(id); if(!sel) return;
+  sel.innerHTML=BRANDS.map(b=>`<option value="${b}">${b}</option>`).join('');
+  sel.value = selected || 'Other';
+}
+function quickAddMachine(selectId){
+  const name=prompt('New machine name:');
+  if(!name || !name.trim()) return;
+  const m=findOrCreateMachine(name.trim());
+  populateMachineSelect(selectId, m.id);
+}
+async function quickDeleteMachine(selectId){
+  const sel=document.getElementById(selectId);
+  const id=sel.value;
+  if(!id){ alert('Select a machine first.'); return; }
+  const m=machines.find(x=>x.id===id);
+  if(!confirm(`Delete "${m.name}" and all its documents? Jobs referencing it will keep the name shown but lose the document link.`)) return;
+  await deleteMachine(id, true);
+  populateMachineSelect(selectId,'');
+}
+function findOrCreateMachine(name){
+  name=(name||'').trim();
+  if(!name) return null;
+  let m=machines.find(x=>x.name.toLowerCase()===name.toLowerCase());
+  if(!m){ m={id:uid(),name,brand:inferBrand(name),documents:[]}; machines.push(m); saveMachines(); }
+  return m;
+}
+function addMachineManual(){
+  const name=document.getElementById('newMachineName').value.trim();
+  const brand=document.getElementById('newMachineBrand').value || 'Other';
+  if(!name){ alert('Enter a machine name.'); return; }
+  const m=findOrCreateMachine(name);
+  if(m){ m.brand=brand; saveMachines(); }
+  document.getElementById('newMachineName').value='';
+  renderAll();
+}
+async function setMachineBrand(machineId, brand){
+  const m=machines.find(x=>x.id===machineId); if(!m) return;
+  m.brand=brand; await saveMachines(); renderAll();
+}
+async function deleteMachine(id, skipConfirm){
+  if(!skipConfirm && !confirm('Delete this machine and all its documents? Jobs referencing it will keep the name but lose the document link.')) return;
+  const m=machines.find(x=>x.id===id);
+  if(m){ for(const d of m.documents){ if(d.source==='upload'&&d.storageKey){ try{ await window.storage.delete(d.storageKey,true);}catch(e){} } } }
+  machines=machines.filter(m2=>m2.id!==id);
+  jobs.forEach(j=>{ if(j.machineId===id) j.machineId=null; });
+  await saveMachines(); await saveJobs(); renderAll();
+}
+async function addDocument(machineId, titleId, urlId, typeId, byId, statusId, fileId){
+  const m=machines.find(x=>x.id===machineId); if(!m) return;
+  const title=document.getElementById(titleId).value.trim();
+  const url=document.getElementById(urlId).value.trim();
+  const type=document.getElementById(typeId).value;
+  const by=document.getElementById(byId).value.trim()||'Unknown';
+  const fileInput=document.getElementById(fileId);
+  const file=fileInput && fileInput.files[0];
+  if(!title){ alert('Document title is required.'); return; }
+  if(!url && !file){ alert('Paste a link or choose a file to upload.'); return; }
+  if(file){
+    if(file.size > 4.5*1024*1024){ alert('That file is larger than 4.5MB, which exceeds this tool\'s per-file storage limit. Please upload it to a shared drive and paste the link instead.'); return; }
+    const reader=new FileReader();
+    reader.onload=async ()=>{
+      const dataUrl=reader.result;
+      const docId=uid();
+      const storageKey='file:'+docId;
+      try{ await window.storage.set(storageKey, dataUrl, true); }
+      catch(e){ alert('Could not store this file (it may be too large). Try a link instead.'); return; }
+      m.documents.push({id:docId,title,type,source:'upload',fileName:file.name,mimeType:file.type||'application/octet-stream',sizeBytes:file.size,storageKey,addedBy:by,ts:Date.now()});
+      await saveMachines();
+      fileInput.value='';
+      renderMachines(); if(openJobCardId) renderJobList();
+      extractSkillsFromDoc(title,null,type,m.name,statusId);
+    };
+    reader.readAsDataURL(file);
+  }else{
+    m.documents.push({id:uid(),title,url,type,source:'link',addedBy:by,ts:Date.now()});
+    await saveMachines();
+    renderMachines(); if(openJobCardId) renderJobList();
+    extractSkillsFromDoc(title,url,type,m.name,statusId);
+  }
+}
+async function deleteDocument(machineId,docId){
+  const m=machines.find(x=>x.id===machineId); if(!m) return;
+  const doc=m.documents.find(d=>d.id===docId);
+  if(doc && doc.source==='upload' && doc.storageKey){ try{ await window.storage.delete(doc.storageKey,true); }catch(e){} }
+  m.documents=m.documents.filter(d=>d.id!==docId);
+  await saveMachines(); renderMachines(); if(openJobCardId) renderJobList();
+}
+function docTypeOptions(){
+  return ['Manual','Wiring Diagram','Parts List','Service Bulletin','Programming Reference','Photo','Video','Audio Note','Other']
+    .map(t=>`<option>${t}</option>`).join('');
+}
+function docRowHtml(m,d){
+  if(d.source==='upload'){
+    return `<div class="doc-row">
+      <div><a onclick="openUploadedFile('${d.storageKey}','${esc(d.fileName)}','${d.mimeType}')">${esc(d.title)}</a>
+        <span class="doc-type">${esc(d.type)}</span><span class="doc-type">${humanSize(d.sizeBytes)}</span>
+        <div class="note" style="margin-top:2px;">uploaded by ${esc(d.addedBy)} &middot; ${new Date(d.ts).toLocaleDateString()}</div></div>
+      <button class="btn btn-ghost btn-sm" onclick="deleteDocument('${m.id}','${d.id}')">Remove</button>
+    </div>`;
+  }
+  return `<div class="doc-row">
+    <div><a href="${esc(d.url)}" target="_blank" rel="noopener">${esc(d.title)}</a> <span class="doc-type">${esc(d.type)}</span>
+      <div class="note" style="margin-top:2px;">added by ${esc(d.addedBy)} &middot; ${new Date(d.ts).toLocaleDateString()}</div></div>
+    <button class="btn btn-ghost btn-sm" onclick="deleteDocument('${m.id}','${d.id}')">Remove</button>
+  </div>`;
+}
+function docAddFormHtml(machineId,tId,uId,tyId,byId,stId,fId){
+  return `
+    <div class="doc-add-row">
+      <input type="text" id="${tId}" placeholder="Document title">
+      <input type="url" id="${uId}" placeholder="Paste a link (optional if uploading)">
+      <select id="${tyId}">${docTypeOptions()}</select>
+    </div>
+    <div class="doc-add-row2">
+      <input type="file" id="${fId}" accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,image/*,video/*,audio/*">
+      <button class="btn btn-accent btn-sm" onclick="addDocument('${machineId}','${tId}','${uId}','${tyId}','${byId}','${stId}','${fId}')">Add document</button>
+    </div>
+    <input type="text" id="${byId}" placeholder="Your name" style="margin-top:6px;">
+    <div class="note" id="${stId}"></div>
+  `;
+}
+function renderMachines(){
+  const list=document.getElementById('machineList'); const empty=document.getElementById('machineEmpty');
+  document.getElementById('machineCount').textContent=machines.length;
+  empty.classList.toggle('hidden', machines.length>0);
+  populateBrandSelect('newMachineBrand');
+  list.innerHTML='';
+  machines.forEach(m=>{
+    const tId='mt-'+m.id, uId='mu-'+m.id, tyId='mty-'+m.id, byId='mb-'+m.id, stId='ds-machines-'+m.id, fId='mf-'+m.id, brandSelId='mbrand-'+m.id;
+    const color=BRAND_COLORS[m.brand]||BRAND_COLORS.Other;
+    const card=document.createElement('div'); card.className='machine-card'; card.style.borderLeftColor=color;
+    card.innerHTML=`
+      <div class="machine-card-head">
+        <div class="left">
+          <span class="brand-dot" style="background:${color}"></span>
+          <h3>${esc(m.name)}</h3>
+        </div>
+        <div style="display:flex;gap:6px;align-items:center;">
+          <select class="brand-select" id="${brandSelId}" onchange="setMachineBrand('${m.id}',this.value)"></select>
+          <button class="btn btn-danger btn-sm" onclick="deleteMachine('${m.id}')">Delete</button>
+        </div>
+      </div>
+      ${m.documents.length? m.documents.map(d=>docRowHtml(m,d)).join('') : '<div class="note">No documents yet.</div>'}
+      ${docAddFormHtml(m.id,tId,uId,tyId,byId,stId,fId)}
+    `;
+    list.appendChild(card);
+    populateBrandSelect(brandSelId, m.brand);
+  });
+}
+
+/* ---------------- ENGINEERS ---------------- */
+async function addEngineer(){
+  const name=document.getElementById('newEngName').value.trim();
+  const cityStr=document.getElementById('newEngCity').value.trim();
+  const color=document.getElementById('newEngColor').value || PALETTE[engineers.length%PALETTE.length];
+  if(!name){ alert('Enter a name.'); return; }
+  const {lat,lon}=readLatLon('newEngCity');
+  engineers.push({ id:uid(), name, city:cityStr, lat, lon, skills:[...selectedNewEngSkills], color });
+  await saveEngineers();
+  document.getElementById('newEngName').value=''; document.getElementById('newEngCity').value='';
+  selectedNewEngSkills=new Set(); renderSkillCloud('newEngSkills',selectedNewEngSkills);
+  renderRoster();
+}
+function deleteEngineer(id){
+  if(!confirm('Remove this engineer? Their assigned jobs will become unassigned.')) return;
+  engineers=engineers.filter(e=>e.id!==id);
+  jobs.forEach(j=>{ if(j.assignedId===id){ j.assignedId=null; j.status='Unassigned'; }});
+  saveEngineers(); saveJobs(); renderAll();
+}
+function openEditEngineer(id){
+  const eng=engineers.find(e=>e.id===id); if(!eng) return;
+  const editSet=new Set(eng.skills);
+  document.getElementById('modalRoot').innerHTML=`
+    <div class="modal-bg" onclick="if(event.target===this) closeModal()">
+      <div class="modal">
+        <h3>Edit Engineer</h3>
+        <div class="field"><label>Name</label><input type="text" id="editEngName" value="${esc(eng.name)}"></div>
+        <div class="field">
+          <label>Home base city or town</label>
+          <input type="text" id="editEngCity" autocomplete="off" value="${esc(eng.city)}">
+          <div class="ac-dropdown hidden" id="editEngCity-ac"></div>
+        </div>
+        <div class="field"><label>Skills</label><div class="tag-cloud" id="editEngSkills"></div></div>
+        <div class="field"><label>Card color</label><div class="color-row"><input type="color" id="editEngColor" value="${eng.color}"></div></div>
+        <div class="close-row"><button class="btn btn-ghost" onclick="closeModal()">Cancel</button><button class="btn btn-accent" onclick="saveEditEngineer('${id}')">Save</button></div>
+      </div>
+    </div>`;
+  attachCityAutocomplete('editEngCity');
+  const cityInput=document.getElementById('editEngCity');
+  if(eng.lat!=null){ cityInput.dataset.lat=eng.lat; cityInput.dataset.lon=eng.lon; }
+  const el=document.getElementById('editEngSkills');
+  function draw(){ el.innerHTML=''; skills.forEach(s=>{ const c=document.createElement('div'); c.className='tag-chip'+(editSet.has(s)?' on':''); c.textContent=s; c.onclick=()=>{ editSet.has(s)?editSet.delete(s):editSet.add(s); draw(); }; el.appendChild(c); }); }
+  draw(); window.__editEngSet=editSet;
+}
+async function saveEditEngineer(id){
+  const eng=engineers.find(e=>e.id===id);
+  eng.name=document.getElementById('editEngName').value.trim()||eng.name;
+  eng.city=document.getElementById('editEngCity').value.trim();
+  eng.color=document.getElementById('editEngColor').value;
+  const {lat,lon}=readLatLon('editEngCity');
+  eng.lat=lat; eng.lon=lon;
+  eng.skills=[...window.__editEngSet];
+  await saveEngineers(); closeModal(); renderAll();
+}
+function closeModal(){ document.getElementById('modalRoot').innerHTML=''; }
+function renderRoster(){
+  const grid=document.getElementById('engGrid'); const empty=document.getElementById('engEmpty');
+  document.getElementById('engCount').textContent=engineers.length;
+  grid.innerHTML=''; empty.classList.toggle('hidden', engineers.length>0);
+  engineers.forEach(e=>{
+    const card=document.createElement('div'); card.className='eng-card';
+    card.innerHTML=`
+      <div class="swatch" style="background:${e.color}"></div>
+      <h3>${esc(e.name)}</h3>
+      <div class="loc">${esc(e.city)||'No home base set'}${e.lat==null?' &middot; unresolved location':''}</div>
+      <div class="tag-cloud">${e.skills.map(s=>`<div class="tag-chip on readonly">${esc(s)}</div>`).join('')||'<span class="note">No skills tagged</span>'}</div>
+      <div class="card-actions"><button class="btn btn-ghost btn-sm" onclick="openEditEngineer('${e.id}')">Edit</button><button class="btn btn-danger btn-sm" onclick="deleteEngineer('${e.id}')">Remove</button></div>`;
+    grid.appendChild(card);
+  });
+}
+
+/* ---------------- JOBS / DISPATCH ---------------- */
+async function createJobAndSuggest(){
+  const customer=document.getElementById('jobCustomer').value.trim();
+  const cityStr=document.getElementById('jobCity').value.trim();
+  const address=document.getElementById('jobAddress').value.trim();
+  const machineId=document.getElementById('jobMachine').value;
+  const poNumber=document.getElementById('jobPO').value.trim();
+  const priority=document.getElementById('jobPriority').value;
+  const start=document.getElementById('jobStart').value;
+  const end=document.getElementById('jobEnd').value || start;
+  const notes=document.getElementById('jobNotes').value.trim();
+  if(!customer||!cityStr||!start){ alert('Customer, city, and start date are required.'); return; }
+  if(engineers.length===0){ alert('Add at least one engineer to the roster first.'); return; }
+  const {lat,lon}=readLatLon('jobCity');
+  const mach=machineId? machines.find(m=>m.id===machineId) : null;
+  const job={ id:uid(), customer, city:cityStr, address, lat, lon,
+    machine: mach?mach.name:'', machineId: mach?mach.id:null, poNumber, priority, skills:[...selectedJobSkills], start, end,
+    assignedId:null, status:'Unassigned', notes, comments:[], tripIntel:null };
+  jobs.push(job); await saveJobs();
+  ['jobCustomer','jobCity','jobAddress','jobNotes','jobPO'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('jobMachine').value='';
+  document.getElementById('jobStart').value=''; document.getElementById('jobEnd').value=''; document.getElementById('jobPriority').value='Normal';
+  selectedJobSkills=new Set(); renderSkillCloud('jobSkills',selectedJobSkills);
+  renderJobList(); showSuggestions(job.id);
+}
+function overlaps(aStart,aEnd,bStart,bEnd){ return dateOnly(aStart)<=dateOnly(bEnd) && dateOnly(bStart)<=dateOnly(aEnd); }
+function showSuggestions(jobId){
+  const job=jobs.find(j=>j.id===jobId); if(!job) return;
+  document.getElementById('suggestPanel').style.display='block';
+  document.getElementById('suggestJobLabel').textContent=`${job.customer} — ${job.city}`;
+  const rows=engineers.map(e=>{
+    const req=job.skills.length, have=job.skills.filter(s=>e.skills.includes(s)).length;
+    const pct=req?Math.round(100*have/req):100;
+    let dist=null; if(e.lat!=null && job.lat!=null) dist=haversine(e.lat,e.lon,job.lat,job.lon);
+    const tm=dist!=null?travelMode(dist):null;
+    const conflict=jobs.some(j2=>j2.id!==job.id && j2.assignedId===e.id && overlaps(job.start,job.end,j2.start,j2.end));
+    return {e,pct,dist,tm,conflict};
+  }).sort((a,b)=> b.pct-a.pct || (a.dist??1e9)-(b.dist??1e9));
+  const color=p=> p>=50?'var(--blue-strong)':'var(--red)';
+  let html=`<div class="suggest-row head"><div>Engineer</div><div>Skill match</div><div>%</div><div>Distance</div><div>Mode</div><div>Assign</div></div>`;
+  rows.forEach(r=>{
+    html+=`<div class="suggest-row">
+      <div class="eng-name-cell">${esc(r.e.name)}${r.conflict?'<div class="conflict">⚠ date conflict</div>':''}</div>
+      <div><div class="match-bar-bg"><div class="match-bar-fill" style="width:${r.pct}%;background:${color(r.pct)}"></div></div></div>
+      <div style="font-family:var(--mono);font-weight:800;color:${color(r.pct)}">${r.pct}%</div>
+      <div class="dist-cell">${r.dist!=null?Math.round(r.dist)+' mi':'—'}</div>
+      <div>${r.tm?`<span class="mode-pill ${r.tm.mode==='FLY'?'mode-fly':'mode-drive'}">${r.tm.mode}</span>`:'—'}</div>
+      <div><button class="btn btn-accent btn-sm" onclick="assignEngineer('${job.id}','${r.e.id}')">Assign</button></div>
+    </div>`;
+  });
+  document.getElementById('suggestTable').innerHTML=html;
+}
+async function assignEngineer(jobId,engId){
+  const job=jobs.find(j=>j.id===jobId); job.assignedId=engId; job.status='Scheduled';
+  await saveJobs(); document.getElementById('suggestPanel').style.display='none'; renderAll();
+}
+async function unassign(jobId){ const job=jobs.find(j=>j.id===jobId); job.assignedId=null; job.status='Unassigned'; await saveJobs(); renderAll(); }
+async function deleteJob(jobId){ if(!confirm('Delete this job?')) return; jobs=jobs.filter(j=>j.id!==jobId); await saveJobs(); renderAll(); }
+async function markComplete(jobId){
+  const job=jobs.find(j=>j.id===jobId);
+  const wasComplete=job.status==='Complete';
+  job.status= wasComplete?'Scheduled':'Complete';
+  if(!wasComplete && job.assignedId){
+    const eng=engineers.find(e=>e.id===job.assignedId);
+    if(eng){
+      const missing=job.skills.filter(s=>!eng.skills.includes(s));
+      if(missing.length){
+        eng.skills.push(...missing);
+        await saveEngineers();
+        job.comments.push({id:uid(),author:'System',text:`${eng.name} completed this job and gained new skill(s): ${missing.join(', ')}.`,ts:Date.now()});
+      }
+    }
+  }
+  await saveJobs(); renderAll();
+}
+function toggleJobCard(jobId){ openJobCardId = openJobCardId===jobId? null : jobId; renderJobList(); }
+async function addComment(jobId){
+  const author=document.getElementById('cmt-author-'+jobId).value.trim()||'Anon';
+  const text=document.getElementById('cmt-text-'+jobId).value.trim();
+  if(!text) return;
+  const job=jobs.find(j=>j.id===jobId);
+  job.comments.push({id:uid(),author,text,ts:Date.now()});
+  await saveJobs(); document.getElementById('cmt-text-'+jobId).value=''; renderJobList();
+}
+function openEditJob(jobId){
+  const job=jobs.find(j=>j.id===jobId); if(!job) return;
+  const editSet=new Set(job.skills);
+  document.getElementById('modalRoot').innerHTML=`
+    <div class="modal-bg" onclick="if(event.target===this) closeModal()">
+      <div class="modal">
+        <h3>Edit Job</h3>
+        <div class="field"><label>Customer</label><input type="text" id="editJobCustomer" value="${esc(job.customer)}"></div>
+        <div class="field">
+          <label>City or town</label>
+          <input type="text" id="editJobCity" autocomplete="off" value="${esc(job.city)}">
+          <div class="ac-dropdown hidden" id="editJobCity-ac"></div>
+        </div>
+        <div class="field"><label>Address</label><input type="text" id="editJobAddress" value="${esc(job.address||'')}"></div>
+        <div class="field">
+          <label>Machine</label>
+          <div class="machine-select-row">
+            <select id="editJobMachine"></select>
+            <button type="button" class="btn btn-ghost btn-sm" onclick="quickAddMachine('editJobMachine')">+ New</button>
+            <button type="button" class="btn btn-ghost btn-sm" onclick="quickDeleteMachine('editJobMachine')">Delete</button>
+          </div>
+        </div>
+        <div class="field"><label>PO Number</label><input type="text" id="editJobPO" value="${esc(job.poNumber||'')}"></div>
+        <div class="row2">
+          <div class="field"><label>Start</label><input type="date" id="editJobStart" value="${job.start}"></div>
+          <div class="field"><label>End</label><input type="date" id="editJobEnd" value="${job.end}"></div>
+        </div>
+        <div class="field"><label>Priority</label><select id="editJobPriority"><option ${job.priority==='Normal'?'selected':''}>Normal</option><option ${job.priority==='Urgent'?'selected':''}>Urgent</option><option ${job.priority==='Low'?'selected':''}>Low</option></select></div>
+        <div class="field"><label>Skills required</label><div class="tag-cloud" id="editJobSkills"></div></div>
+        <div class="field"><label>Notes</label><textarea id="editJobNotes">${esc(job.notes||'')}</textarea></div>
+        <div class="close-row"><button class="btn btn-ghost" onclick="closeModal()">Cancel</button><button class="btn btn-accent" onclick="saveEditJob('${jobId}')">Save</button></div>
+      </div>
+    </div>`;
+  attachCityAutocomplete('editJobCity');
+  const cityInput=document.getElementById('editJobCity');
+  if(job.lat!=null){ cityInput.dataset.lat=job.lat; cityInput.dataset.lon=job.lon; }
+  populateMachineSelect('editJobMachine', job.machineId||'');
+  const el=document.getElementById('editJobSkills');
+  function draw(){ el.innerHTML=''; skills.forEach(s=>{ const c=document.createElement('div'); c.className='tag-chip'+(editSet.has(s)?' on':''); c.textContent=s; c.onclick=()=>{ editSet.has(s)?editSet.delete(s):editSet.add(s); draw(); }; el.appendChild(c); }); }
+  draw(); window.__editJobSet=editSet;
+}
+async function saveEditJob(jobId){
+  const job=jobs.find(j=>j.id===jobId);
+  job.customer=document.getElementById('editJobCustomer').value.trim()||job.customer;
+  job.city=document.getElementById('editJobCity').value.trim();
+  job.address=document.getElementById('editJobAddress').value.trim();
+  const machineId=document.getElementById('editJobMachine').value;
+  const mach=machineId? machines.find(m=>m.id===machineId) : null;
+  job.machine=mach?mach.name:''; job.machineId=mach?mach.id:null;
+  job.poNumber=document.getElementById('editJobPO').value.trim();
+  job.start=document.getElementById('editJobStart').value;
+  job.end=document.getElementById('editJobEnd').value || job.start;
+  job.priority=document.getElementById('editJobPriority').value;
+  job.notes=document.getElementById('editJobNotes').value.trim();
+  job.skills=[...window.__editJobSet];
+  const {lat,lon}=readLatLon('editJobCity');
+  job.lat=lat; job.lon=lon;
+  job.tripIntel=null;
+  await saveJobs(); closeModal(); renderAll();
+}
+function machineDocsHtml(job){
+  if(!job.machineId) return '<div class="note">No machine linked to this job yet — set one via Edit to attach documents.</div>';
+  const m=machines.find(x=>x.id===job.machineId);
+  if(!m) return '<div class="note">Machine record not found.</div>';
+  const tId='jdt-'+job.id, uId='jdu-'+job.id, tyId='jdty-'+job.id, byId='jdb-'+job.id, stId='ds-job-'+job.id, fId='jdf-'+job.id;
+  return `
+    ${m.documents.length? m.documents.map(d=>docRowHtml(m,d)).join('') : '<div class="note">No documents linked to this machine yet.</div>'}
+    ${docAddFormHtml(m.id,tId,uId,tyId,byId,stId,fId)}
+  `;
+}
+function renderJobList(){
+  const list=document.getElementById('jobList'); const empty=document.getElementById('jobEmpty');
+  const q=(document.getElementById('jobSearch').value||'').toLowerCase();
+  document.getElementById('jobCount').textContent=jobs.length;
+  empty.classList.toggle('hidden', jobs.length>0);
+  let sorted=[...jobs].sort((a,b)=> new Date(a.start)-new Date(b.start));
+  if(q){ sorted=sorted.filter(j=>{ const eng=engineers.find(e=>e.id===j.assignedId); return (j.customer+j.city+(j.machine||'')+(j.poNumber||'')+(eng?eng.name:'')).toLowerCase().includes(q); }); }
+  list.innerHTML='';
+  sorted.forEach(j=>{
+    const eng=engineers.find(e=>e.id===j.assignedId);
+    const open=openJobCardId===j.id;
+    const mColor=j.machine? brandColor(j.machine) : null;
+    const card=document.createElement('div'); card.className='job-card';
+    card.innerHTML=`
+      <div class="job-card-top" style="cursor:pointer" onclick="toggleJobCard('${j.id}')">
+        <div class="dot" style="background:${eng?eng.color:'var(--ink-faint)'}"></div>
+        <div><div class="cust">${esc(j.customer)}</div><div class="city">${esc(j.city)}${eng?' &middot; '+esc(eng.name):''}</div>${j.machine?`<div class="machine">${mColor?`<span class="brand-dot" style="background:${mColor}"></span>`:''}${esc(j.machine)}</div>`:''}</div>
+        <div class="dates">${fmtDate(j.start)} – ${fmtDate(j.end)}</div>
+        <div><span class="prio-pill prio-${j.priority||'Normal'}">${j.priority||'Normal'}</span></div>
+        <div class="status-pill status-${j.status}">${j.status}</div>
+        <div style="text-align:right;color:var(--ink-faint);font-size:11px;">${open?'▲':'▼'}</div>
+      </div>
+      <div class="job-card-body ${open?'open':''}">
+        <div class="job-detail-grid">
+          <div class="detail-block"><div class="l">Address</div><div class="v">${esc(j.address)||'—'}</div></div>
+          <div class="detail-block"><div class="l">PO Number</div><div class="v">${esc(j.poNumber)||'—'}</div></div>
+          <div class="detail-block"><div class="l">Skills required</div><div class="v">${j.skills.map(esc).join(', ')||'—'}</div></div>
+          <div class="detail-block"><div class="l">Notes</div><div class="v">${esc(j.notes)||'—'}</div></div>
+        </div>
+        <div class="detail-block" style="margin-bottom:10px;">
+          <div class="l">Machine documents ${eng?'&mdash; visible to '+esc(eng.name):''}</div>
+          ${machineDocsHtml(j)}
+        </div>
+        <div class="detail-block" style="margin-bottom:10px;">
+          <div class="l">Comments / notes log</div>
+          ${j.comments.length? j.comments.slice().reverse().map(c=>`<div class="comment${c.author==='System'?' system':''}"><div class="meta">${esc(c.author)} &middot; ${new Date(c.ts).toLocaleString()}</div>${esc(c.text)}</div>`).join('') : '<div class="note">No comments yet.</div>'}
+          <div class="comment-input-row">
+            <input type="text" id="cmt-author-${j.id}" placeholder="Your name">
+            <input type="text" id="cmt-text-${j.id}" placeholder="Add a note or update&hellip;" onkeydown="if(event.key==='Enter'){addComment('${j.id}')}">
+            <button class="btn btn-accent btn-sm" onclick="addComment('${j.id}')">Post</button>
+          </div>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          ${j.assignedId?`<button class="btn btn-ghost btn-sm" onclick="unassign('${j.id}')">Unassign</button>`:`<button class="btn btn-ghost btn-sm" onclick="showSuggestions('${j.id}');document.getElementById('suggestPanel').scrollIntoView({behavior:'smooth'})">Suggest engineer</button>`}
+          <button class="btn btn-ghost btn-sm" onclick="markComplete('${j.id}')">${j.status==='Complete'?'Reopen':'Mark complete'}</button>
+          <button class="btn btn-ghost btn-sm" onclick="openEditJob('${j.id}')">Edit</button>
+          <button class="btn btn-danger btn-sm" onclick="deleteJob('${j.id}')">Delete</button>
+        </div>
+      </div>`;
+    list.appendChild(card);
+  });
+}
+
+/* ---------------- SCHEDULE ---------------- */
+function shiftMonth(dir){ currentMonth.setMonth(currentMonth.getMonth()+dir); renderSchedule(); }
+function renderSchedule(){
+  const y=currentMonth.getFullYear(), m=currentMonth.getMonth(); const nDays=daysInMonth(y,m);
+  document.getElementById('monthLabel').textContent=currentMonth.toLocaleDateString('en-US',{month:'long',year:'numeric'});
+  const wrap=document.getElementById('ganttWrap');
+  let daySpans=''; for(let d=1;d<=nDays;d++) daySpans+=`<span>${d}</span>`;
+  let html=`<div class="gantt-head"><div class="eng-col-label">Engineer</div><div class="gantt-days" style="grid-template-columns:repeat(${nDays},1fr)">${daySpans}</div></div>`;
+  const rows = engineers.length? engineers : [{id:null,name:'No engineers yet',color:'#5C6478'}];
+  rows.forEach(eng=>{
+    let cells=''; for(let d=1;d<=nDays;d++) cells+=`<div class="cell"></div>`;
+    const engJobs = eng.id ? jobs.filter(j=>j.assignedId===eng.id) : [];
+    let bars='';
+    engJobs.forEach(j=>{
+      const s=dateOnly(j.start), e2=dateOnly(j.end);
+      const monthStart=new Date(y,m,1), monthEnd=new Date(y,m,nDays);
+      if(e2<monthStart||s>monthEnd) return;
+      const startDay=Math.max(1, s<monthStart?1:s.getDate());
+      const endDay=Math.min(nDays, e2>monthEnd?nDays:e2.getDate());
+      const poTag=j.poNumber?` &middot; PO ${j.poNumber}`:'';
+      bars+=`<div class="gantt-bar" style="background:${eng.color};grid-column:${startDay} / ${endDay+1};" title="${esc(j.customer)} — ${esc(j.city)}${j.machine?' — '+esc(j.machine):''}${poTag} (${fmtDate(j.start)}–${fmtDate(j.end)})" onclick="ganttBarClick('${j.id}')">${esc(j.customer)}</div>`;
+    });
+    html+=`<div class="gantt-row"><div class="eng-label"><div class="sw" style="background:${eng.color}"></div>${esc(eng.name)}</div><div class="gantt-track" style="grid-template-columns:repeat(${nDays},1fr)">${cells}${bars}</div></div>`;
+  });
+  wrap.innerHTML=html;
+}
+function ganttBarClick(jobId){
+  const job=jobs.find(j=>j.id===jobId); if(!job) return;
+  if(confirm(`${job.customer} — ${job.city}\n${fmtDate(job.start)} to ${fmtDate(job.end)}\n\nOK = Unassign engineer   Cancel = keep`)) unassign(jobId);
+}
+
+/* ---------------- TRAVEL + TRIP INTEL ---------------- */
+function currentDistanceAndMode(job,eng){
+  let dist=null, live=false;
+  if(job.tripIntel && job.tripIntel.data.driving && job.tripIntel.data.driving.distance_miles!=null){ dist=job.tripIntel.data.driving.distance_miles; live=true; }
+  else if(eng.lat!=null && job.lat!=null){ dist=haversine(eng.lat,eng.lon,job.lat,job.lon); }
+  const tm = dist!=null? travelMode(dist): null;
+  return {dist,tm,live};
+}
+function renderTravel(){
+  const list=document.getElementById('travelList'); const empty=document.getElementById('travelEmpty');
+  const assigned=jobs.filter(j=>j.assignedId).sort((a,b)=>new Date(a.start)-new Date(b.start));
+  empty.classList.toggle('hidden', assigned.length>0);
+  list.innerHTML='';
+  assigned.forEach(j=>{
+    const eng=engineers.find(e=>e.id===j.assignedId); if(!eng) return;
+    const {dist,tm,live}=currentDistanceAndMode(j,eng);
+    const originStr=eng.city||''; const destStr=j.address||j.city||'';
+    const mapsUrl=`https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(originStr)}&destination=${encodeURIComponent(destStr)}&travelmode=driving`;
+    const mapsEmbed=`https://www.google.com/maps?saddr=${encodeURIComponent(originStr)}&daddr=${encodeURIComponent(destStr)}&output=embed`;
+    const flightsUrl=`https://www.google.com/travel/flights?q=${encodeURIComponent('Flights from '+(eng.city||'')+' to '+j.city+' on '+j.start)}`;
+    const isFly = tm && tm.mode==='FLY';
+    const flying = j.tripIntel && j.tripIntel.data.flying;
+    const hasCodes = flying && flying.origin_airport_code && flying.destination_airport_code;
+
+    let mapHtml;
+    if(isFly && hasCodes){
+      const o=flying.origin_airport_code.toUpperCase(), d=flying.destination_airport_code.toUpperCase();
+      mapHtml = `<div class="map-embed"><img src="https://www.gcmap.com/mapg?P=${o}-${d}" alt="Flight route ${o} to ${d}"></div><div class="map-caption">Flight route ${o} &rarr; ${d} &middot; great-circle map via gcmap.com</div>`;
+    } else if(isFly){
+      mapHtml = `<div class="fly-callout">
+        <div class="big">&#9992;&#65039; Flying recommended for this ~${dist?Math.round(dist):'?'} mi trip</div>
+        <div class="sub">Compare real flight cost vs. driving cost instead of a driving map.</div>
+        <button class="btn btn-accent btn-sm" onclick="fetchTripIntel('${j.id}')" id="fly-cta-${j.id}">Compare flight prices</button>
+      </div>`;
+    } else {
+      mapHtml = `<div class="map-embed"><iframe src="${mapsEmbed}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div><div class="map-caption">Driving route</div>`;
+    }
+
+    const mColor=j.machine? brandColor(j.machine): null;
+    const card=document.createElement('div'); card.className='travel-card'; card.id='travel-'+j.id;
+    card.innerHTML=`
+      <div class="travel-top">
+        <div>
+          <div class="travel-route">${esc(eng.name)}<span class="arrow">&rarr;</span>${esc(j.customer)}</div>
+          <div class="travel-sub">${esc(originStr)||'unknown origin'} &rarr; ${esc(destStr)} &middot; ${fmtDate(j.start)}–${fmtDate(j.end)}${j.machine?` &middot; ${mColor?`<span class="brand-dot" style="background:${mColor}"></span> `:''}${esc(j.machine)}`:''}${j.poNumber?' &middot; PO '+esc(j.poNumber):''}</div>
+        </div>
+        <span class="status-pill status-${j.status}">${j.status}</span>
+      </div>
+      <div class="travel-stats">
+        <div class="stat"><div class="v">${dist!=null?Math.round(dist)+' mi':'—'}</div><div class="l">${live?'Live driving distance':'Straight-line distance'}</div></div>
+        <div class="stat"><div class="v">${tm?tm.hours+' hr':'—'}</div><div class="l">Est. drive time</div></div>
+        <div class="stat"><div class="v" style="color:${isFly?'var(--ink)':'var(--blue-strong)'}">${tm?tm.mode:'—'}</div><div class="l">Suggested mode</div></div>
+      </div>
+      ${mapHtml}
+      <div class="travel-links">
+        <a href="${mapsUrl}" target="_blank" rel="noopener">Open driving directions</a>
+        <a href="${flightsUrl}" target="_blank" rel="noopener">Search flights</a>
+        <button id="intel-btn-${j.id}" onclick="fetchTripIntel('${j.id}')">${j.tripIntel? 'Refresh live trip details' : 'Get live trip details'}</button>
+      </div>
+      <div id="intel-box-${j.id}" class="intel-box ${j.tripIntel?'':'hidden'}"></div>
+    `;
+    list.appendChild(card);
+    if(j.tripIntel) renderIntelBox(j.id);
+  });
+}
+async function fetchTripIntel(jobId){
+  const job=jobs.find(j=>j.id===jobId); const eng=engineers.find(e=>e.id===job.assignedId);
+  const btn=document.getElementById('intel-btn-'+jobId);
+  const flyCta=document.getElementById('fly-cta-'+jobId);
+  const box=document.getElementById('intel-box-'+jobId);
+  box.classList.remove('hidden');
+  box.innerHTML=`<span class="spin"></span> <span class="note">Fetching live driving distance, flight prices, and hotel options&hellip;</span>`;
+  if(btn) btn.disabled=true;
+  if(flyCta) flyCta.disabled=true;
+  const origin=eng.city, dest=job.address||job.city;
+  const prompt=`Search the web to find real, current information for a business trip:
+(1) driving distance in miles and driving time in hours between the two locations below,
+(2) the nearest major commercial airport to each location with its 3-letter IATA code, the flight time, and the cheapest current round-trip economy fare you can find by checking Google Flights or Kayak for this route on this date — report the actual figure found and which site it came from,
+(3) three real hotels currently operating near the destination with their approximate nightly rate in USD and distance in miles from the destination.
+Respond with ONLY a single valid JSON object, no markdown fences, no other text, in exactly this schema:
+{"driving":{"distance_miles":number,"duration_hours":number},"flying":{"origin_airport":string,"origin_airport_code":string,"destination_airport":string,"destination_airport_code":string,"flight_hours":number,"estimated_roundtrip_cost_usd":number,"price_source":string},"hotels":[{"name":string,"nightly_rate_usd":number,"distance_miles":number}]}
+
+Origin: ${origin}
+Destination: ${dest}
+Travel date: ${job.start}`;
+  try{
+    const resp=await fetch("https://api.anthropic.com/v1/messages",{
+      method:"POST", headers:{"Content-Type":"application/json"},
+      body: JSON.stringify({ model:"claude-sonnet-4-6", max_tokens:1200,
+        messages:[{role:"user",content:prompt}],
+        tools:[{type:"web_search_20250305",name:"web_search"}] })
+    });
+    const data=await resp.json();
+    const text=(data.content||[]).filter(b=>b.type==='text').map(b=>b.text).join('\n');
+    const clean=text.replace(/```json|```/g,'').trim();
+    const parsed=JSON.parse(clean.slice(clean.indexOf('{'), clean.lastIndexOf('}')+1));
+    job.tripIntel={ data:parsed, fetchedAt:Date.now(), live:true };
+  }catch(err){
+    console.error('trip intel error',err);
+    let dist=null; if(eng.lat!=null && job.lat!=null) dist=haversine(eng.lat,eng.lon,job.lat,job.lon);
+    const tm=dist!=null?travelMode(dist):null;
+    job.tripIntel={ data:{
+      driving:{ distance_miles: dist?Math.round(dist):null, duration_hours: tm?tm.hours:null },
+      flying:{ origin_airport:'—', origin_airport_code:null, destination_airport:'—', destination_airport_code:null,
+        flight_hours: dist?Math.round((dist/480+2.3)*10)/10:null,
+        estimated_roundtrip_cost_usd: dist? Math.round(2*(200+dist*0.18)) : null, price_source:'rough fallback formula, not live' },
+      hotels:[]
+    }, fetchedAt:Date.now(), live:false };
+  }
+  await saveJobs();
+  renderTravel();
+}
+function renderIntelBox(jobId){
+  const job=jobs.find(j=>j.id===jobId); const intel=job.tripIntel; const box=document.getElementById('intel-box-'+jobId);
+  if(!intel){ box.classList.add('hidden'); return; }
+  const d=intel.data; const nights=nightsFor(job);
+  const avgHotel = d.hotels && d.hotels.length ? Math.round(d.hotels.reduce((s,h)=>s+(h.nightly_rate_usd||0),0)/d.hotels.length) : null;
+  const drivingCost = d.driving && d.driving.distance_miles!=null ? Math.round(2*d.driving.distance_miles*MILEAGE_RATE) : null;
+  const flyingCost = d.flying ? d.flying.estimated_roundtrip_cost_usd : null;
+  const cheaper = (drivingCost!=null && flyingCost!=null) ? (drivingCost<=flyingCost?'drive':'fly') : null;
+  box.innerHTML=`
+    <div class="intel-grid">
+      <div class="intel-col">
+        <h4>Driving</h4>
+        <div class="stat"><div class="v">${d.driving && d.driving.distance_miles!=null? d.driving.distance_miles+' mi':'—'}</div><div class="l">Distance</div></div>
+        <div class="stat" style="margin-top:6px;"><div class="v">${d.driving && d.driving.duration_hours!=null? d.driving.duration_hours+' hr':'—'}</div><div class="l">Drive time</div></div>
+      </div>
+      <div class="intel-col">
+        <h4>Flying</h4>
+        <div class="v" style="font-size:12px;">${esc(d.flying?d.flying.origin_airport_code:'')||'—'} &rarr; ${esc(d.flying?d.flying.destination_airport_code:'')||'—'}</div>
+        <div class="stat" style="margin-top:6px;"><div class="v">${d.flying && d.flying.flight_hours!=null? d.flying.flight_hours+' hr':'—'}</div><div class="l">Flight time</div></div>
+      </div>
+    </div>
+    <div class="cost-compare">
+      <div class="cost-card ${cheaper==='drive'?'win':''}"><div class="amt">${drivingCost!=null?'$'+drivingCost:'—'}</div><div class="lbl">Round-trip driving cost</div><div class="src">72.5&cent;/mi &times; ${d.driving?d.driving.distance_miles:'?'} mi &times; 2 (2026 IRS rate)</div></div>
+      <div class="cost-card ${cheaper==='fly'?'win':''}"><div class="amt">${flyingCost!=null?'$'+flyingCost:'—'}</div><div class="lbl">Round-trip flight cost</div><div class="src">${esc((d.flying&&d.flying.price_source)||'')}</div></div>
+    </div>
+    <div class="intel-col" style="margin-top:12px;">
+      <h4>Hotels near site ${avgHotel?`(avg $${avgHotel}/night &times; ${nights} night${nights>1?'s':''} &asymp; $${avgHotel*nights})`:''}</h4>
+      ${(d.hotels&&d.hotels.length)? d.hotels.map(h=>`<div class="hotel-row"><span>${esc(h.name)} &middot; ${h.distance_miles!=null?h.distance_miles+' mi':'—'}</span><span style="font-family:var(--mono);font-weight:700;">${h.nightly_rate_usd!=null?'$'+h.nightly_rate_usd+'/night':'—'}</span></div>`).join('') : '<div class="note">No hotel data returned.</div>'}
+    </div>
+    <div class="intel-note">${intel.live? 'Fetched via live web search on '+new Date(intel.fetchedAt).toLocaleString()+'. No dedicated flight-pricing API is connected here, so this is a live search-based estimate, not a guaranteed real-time fare — verify before booking.' : 'Live lookup failed — showing rough fallback estimates, not real search data. Try refreshing.'}</div>
+  `;
+}
+
+/* ---------------- INIT ---------------- */
+function renderAll(){
+  renderSkillCloud('newEngSkills',selectedNewEngSkills);
+  renderSkillCloud('jobSkills',selectedJobSkills);
+  populateMachineSelect('jobMachine');
+  populateMachineSelect('editJobMachine');
+  renderRoster(); renderJobList(); renderSchedule(); renderTravel(); renderMachines();
+}
+attachCityAutocomplete('newEngCity');
+attachCityAutocomplete('jobCity');
+loadAll();
+</script>
+</body>
+</html>
